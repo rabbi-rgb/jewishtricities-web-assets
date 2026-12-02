@@ -79,6 +79,7 @@
     lessons.forEach(function (lesson) {
       var hidden = !availableDates.has(lesson.date);
       lesson.row.hidden = hidden;
+      lesson.row.classList.toggle('is-featured-lesson', lesson === upcoming[0]);
     });
     months.forEach(function (month) {
       month.hidden = !month.querySelector('[data-lesson]:not([hidden])');
