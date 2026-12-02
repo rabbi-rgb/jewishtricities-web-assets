@@ -11,8 +11,9 @@
     return {
       row: row,
       date: time && time.getAttribute('datetime'),
-      title: row.querySelector('h4').textContent.trim(),
-      description: row.querySelector('.lesson-summary')
+      title: row.querySelector('h3').textContent.trim(),
+      description: row.querySelector('.class-subtitle'),
+      image: row.querySelector('.class-thumb img')
     };
   }).filter(function (lesson) {
     return /^\d{4}-\d{2}-\d{2}$/.test(lesson.date) && !Number.isNaN(Date.parse(lesson.date));
@@ -35,6 +36,8 @@
   var nextTime = nextCard.querySelector('time');
   var nextTitle = nextCard.querySelector('h2');
   var nextDescription = nextCard.querySelector('.next-description');
+  var nextArtwork = nextCard.querySelector('.next-art');
+  var nextImage = nextArtwork.querySelector('img');
   var registerLink = page.querySelector('[data-register-link]');
   var registration = page.querySelector('#registration-view');
   var registrationClosed = page.querySelector('[data-registration-closed]');
@@ -91,8 +94,13 @@
       nextTime.dateTime = next.date;
       nextTime.textContent = nextDateFormat.format(dateObject(next.date));
       nextTitle.textContent = next.title;
-      nextDescription.hidden = !next.description;
-      nextDescription.textContent = next.description ? next.description.textContent.trim() : '';
+      nextDescription.textContent = next.description ? next.description.textContent.trim() : 'Topic coming soon.';
+      nextDescription.hidden = false;
+      nextArtwork.hidden = !next.image;
+      if (next.image) {
+        nextImage.src = next.image.getAttribute('src');
+        nextImage.alt = next.image.alt;
+      }
     }
     if (picker) picker.updateDates();
   }
