@@ -22,7 +22,9 @@
   });
 
   var vancouverClock = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'America/Vancouver', year: 'numeric', month: '2-digit', day: '2-digit',
+    // Southern British Columbia uses UTC-7 year-round starting in 2026.
+    // Use the fixed offset for visitors whose browser timezone data predates that change.
+    timeZone: 'Etc/GMT+7', year: 'numeric', month: '2-digit', day: '2-digit',
     hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
   var nextDateFormat = new Intl.DateTimeFormat('en-US', {
